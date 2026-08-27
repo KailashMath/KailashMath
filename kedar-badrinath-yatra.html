@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kedar Badrinath Yatra | Registration</title>
+  <meta name="description" content="Register for Kedar Badrinath Yatra (23 October to 29 October), starting from Haridwar." />
+  <style>
+    :root {
+      --bg-1: #ff9a9e;
+      --bg-2: #fad0c4;
+      --bg-3: #fbc2eb;
+      --bg-4: #a18cd1;
+      --ink: #1f1735;
+      --surface: rgba(255, 255, 255, 0.88);
+      --accent: #6a11cb;
+      --accent-2: #2575fc;
+      --ok: #107245;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(120deg, var(--bg-1), var(--bg-2), var(--bg-3), var(--bg-4));
+      background-size: 240% 240%;
+      animation: floatBg 16s ease infinite;
+      line-height: 1.5;
+    }
+
+    @keyframes floatBg {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .wrap {
+      width: min(1100px, 92%);
+      margin: 0 auto;
+      padding: 24px 0 64px;
+    }
+
+    .hero,
+    .panel {
+      background: var(--surface);
+      border-radius: 20px;
+      box-shadow: 0 16px 40px rgba(31, 23, 53, 0.14);
+      backdrop-filter: blur(4px);
+    }
+
+    .hero {
+      padding: 32px;
+      text-align: center;
+      margin-bottom: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+
+    .badge {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 8px 14px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: #fff;
+      font-weight: 700;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+    }
+
+    h1 { margin: 0 0 8px; font-size: clamp(1.8rem, 5vw, 2.8rem); }
+    h2 { margin: 0 0 14px; font-size: clamp(1.2rem, 3.2vw, 1.8rem); }
+
+    .sub { margin: 0 auto 18px; max-width: 700px; }
+
+    .cta {
+      display: inline-block;
+      padding: 12px 20px;
+      border-radius: 12px;
+      border: 0;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: #fff;
+      background: linear-gradient(90deg, #ff512f, #dd2476);
+    }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      margin-bottom: 18px;
+    }
+
+    .panel { padding: 24px; }
+
+    .list, .steps {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .steps li { margin-bottom: 10px; }
+
+    .video-placeholder {
+      border: 2px dashed #8f79be;
+      border-radius: 14px;
+      padding: 18px;
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    form {
+      display: grid;
+      gap: 12px;
+    }
+
+    label { font-weight: 600; }
+
+    input, textarea {
+      width: 100%;
+      border: 1px solid #ccb8ee;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font: inherit;
+      background: #fff;
+    }
+
+    textarea { min-height: 92px; resize: vertical; }
+
+    .row {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 16px;
+      color: #fff;
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      cursor: pointer;
+    }
+
+    .btn.alt { background: linear-gradient(90deg, #11998e, #38ef7d); }
+
+    .hidden { display: none; }
+
+    .confirm {
+      border-radius: 14px;
+      padding: 14px;
+      background: #eafaf0;
+      border: 1px solid #9ad8b2;
+      color: var(--ok);
+      margin-top: 12px;
+      font-weight: 600;
+    }
+
+    .card-wrap {
+      margin-top: 14px;
+      border-radius: 16px;
+      padding: 16px;
+      background: #fff;
+      border: 1px solid #dfd4f7;
+    }
+
+    #registration-card {
+      border-radius: 14px;
+      color: #fff;
+      padding: 20px;
+      background: linear-gradient(120deg, #6a11cb, #2575fc, #ff512f);
+      box-shadow: 0 8px 18px rgba(48, 24, 93, 0.25);
+    }
+
+    #registration-card p { margin: 6px 0; }
+
+    .fine {
+      font-size: 0.88rem;
+      color: #5d4f7f;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 560px) {
+      .hero, .panel { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <span class="badge">Spiritual Journey 2026</span>
+      <h1>Kedar Badrinath Yatra</h1>
+      <p class="sub"><strong>Date:</strong> 23 October to 29 October &nbsp;|&nbsp; <strong>Starting Point:</strong> Haridwar</p>
+      <p class="sub">Join a divine Himalayan yatra experience with satsang, darshan, and guided travel support. Reserve your seat and complete registration with the payment flow below.</p>
+      <a class="cta" href="#registration">Register Now</a>
+    </header>
+
+    <section class="grid">
+      <article class="panel">
+        <h2>Event Information</h2>
+        <ul class="list">
+          <li><strong>Event Name:</strong> Kedar Badrinath Yatra</li>
+          <li><strong>Duration:</strong> 7 days (23 Oct – 29 Oct)</li>
+          <li><strong>Assembly:</strong> Haridwar (exact reporting point to be shared)</li>
+          <li><strong>Yatra Support:</strong> Coordinators, spiritual sessions, route guidance</li>
+        </ul>
+        <p class="fine">Detailed inclusions/exclusions, accommodation categories, and travel advisories can be inserted here once finalized.</p>
+      </article>
+
+      <article class="panel">
+        <h2>Step-by-Step Indication / Itinerary</h2>
+        <ol class="steps">
+          <li><strong>Step 1:</strong> Report at Haridwar check-in counter and complete document verification. <em>(placeholder details)</em></li>
+          <li><strong>Step 2:</strong> Attend orientation briefing with route, safety, and contact instructions. <em>(placeholder details)</em></li>
+          <li><strong>Step 3:</strong> Begin yatra in guided batches as per schedule and weather updates. <em>(placeholder details)</em></li>
+          <li><strong>Step 4:</strong> Participate in planned darshan and spiritual activities day-wise. <em>(placeholder details)</em></li>
+          <li><strong>Step 5:</strong> Return coordination and closing updates for all participants. <em>(placeholder details)</em></li>
+        </ol>
+      </article>
+    </section>
+
+    <section class="panel" aria-label="Future event video placeholder">
+      <h2>Yatra Video (Coming Soon)</h2>
+      <div class="video-placeholder">
+        <p><strong>Video Placeholder:</strong> The official YouTube video is not available yet.</p>
+        <p>Future embed goes here. Replace this section with an iframe once the video is published.</p>
+        <!-- TODO: Insert YouTube embed iframe when video link is available. -->
+      </div>
+    </section>
+
+    <section id="registration" class="panel" style="margin-top: 18px;">
+      <h2>Yatra Registration & Payment</h2>
+      <form id="registration-form" novalidate>
+        <div class="row">
+          <div>
+            <label for="fullName">Full Name *</label>
+            <input id="fullName" name="fullName" required />
+          </div>
+          <div>
+            <label for="phone">Phone Number *</label>
+            <input id="phone" name="phone" inputmode="tel" required />
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label for="email">Email *</label>
+            <input id="email" name="email" type="email" required />
+          </div>
+          <div>
+            <label for="city">Address / City *</label>
+            <input id="city" name="city" required />
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label for="travelers">Number of Travelers *</label>
+            <input id="travelers" name="travelers" type="number" min="1" value="1" required />
+          </div>
+          <div>
+            <label for="notes">Optional Notes</label>
+            <input id="notes" name="notes" />
+          </div>
+        </div>
+
+        <textarea id="additionalInfo" name="additionalInfo" placeholder="Optional: Mention medical notes, special assistance, or other information."></textarea>
+
+        <button class="btn" type="submit">Proceed to Paytm Payment</button>
+        <p class="fine">Payment gateway: Paytm (integration-ready placeholder flow enabled)</p>
+      </form>
+
+      <div id="payment-box" class="hidden" style="margin-top: 12px;">
+        <p><strong>Paytm Payment Step</strong></p>
+        <p class="fine">This is a sandbox placeholder. Connect real Paytm credentials, order creation, and checksum verification here.</p>
+        <!-- TODO: Integrate Paytm SDK + backend create-order API + payment verification webhook. -->
+        <button id="paytm-pay-btn" class="btn alt" type="button">Pay with Paytm (Demo Success)</button>
+      </div>
+
+      <div id="confirmation" class="hidden">
+        <div class="confirm">Registration successful! Payment received. Your yatra registration is confirmed.</div>
+        <div class="card-wrap">
+          <div id="registration-card">
+            <h3 style="margin-top: 0;">Registration Card</h3>
+            <p><strong>Event:</strong> <span id="card-event">Kedar Badrinath Yatra</span></p>
+            <p><strong>Participant:</strong> <span id="card-name"></span></p>
+            <p><strong>Registration ID:</strong> <span id="card-id"></span></p>
+            <p><strong>Event Dates:</strong> 23 October to 29 October</p>
+          </div>
+          <button id="download-card" class="btn" type="button" style="margin-top: 10px;">Download Registration Card</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const form = document.getElementById('registration-form');
+    const paymentBox = document.getElementById('payment-box');
+    const paytmButton = document.getElementById('paytm-pay-btn');
+    const confirmation = document.getElementById('confirmation');
+    const cardName = document.getElementById('card-name');
+    const cardId = document.getElementById('card-id');
+    const downloadCardButton = document.getElementById('download-card');
+
+    let formData = null;
+
+    function generateRegistrationId() {
+      const t = Date.now().toString().slice(-6);
+      const r = Math.random().toString(36).slice(2, 6).toUpperCase();
+      return `KBY-${t}-${r}`;
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      formData = {
+        fullName: document.getElementById('fullName').value.trim(),
+        phone: document.getElementById('phone').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        city: document.getElementById('city').value.trim(),
+        travelers: document.getElementById('travelers').value.trim(),
+        notes: document.getElementById('notes').value.trim(),
+        additionalInfo: document.getElementById('additionalInfo').value.trim()
+      };
+
+      paymentBox.classList.remove('hidden');
+      paymentBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    paytmButton.addEventListener('click', async function () {
+      if (!formData) {
+        return;
+      }
+
+      // Placeholder success flow for future real Paytm integration.
+      // Real integration path:
+      // 1) POST registration payload to backend
+      // 2) Backend creates Paytm order/token
+      // 3) Open Paytm checkout using returned token
+      // 4) Verify transaction status server-side
+      await new Promise((resolve) => setTimeout(resolve, 700));
+
+      const regId = generateRegistrationId();
+      cardName.textContent = formData.fullName;
+      cardId.textContent = regId;
+
+      confirmation.classList.remove('hidden');
+      confirmation.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    downloadCardButton.addEventListener('click', function () {
+      const cardCanvas = document.createElement('canvas');
+      cardCanvas.width = 1000;
+      cardCanvas.height = 560;
+      const ctx = cardCanvas.getContext('2d');
+
+      const gradient = ctx.createLinearGradient(0, 0, cardCanvas.width, cardCanvas.height);
+      gradient.addColorStop(0, '#6a11cb');
+      gradient.addColorStop(0.5, '#2575fc');
+      gradient.addColorStop(1, '#ff512f');
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, cardCanvas.width, cardCanvas.height);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 58px Segoe UI';
+      ctx.fillText('Kedar Badrinath Yatra', 52, 110);
+      ctx.font = '36px Segoe UI';
+      ctx.fillText(`Participant: ${cardName.textContent}`, 52, 220);
+      ctx.fillText(`Registration ID: ${cardId.textContent}`, 52, 290);
+      ctx.fillText('Event Dates: 23 October to 29 October', 52, 360);
+      ctx.font = '28px Segoe UI';
+      ctx.fillText('Starting Point: Haridwar', 52, 430);
+
+      const link = document.createElement('a');
+      link.href = cardCanvas.toDataURL('image/png');
+      link.download = `${cardId.textContent || 'kedar-yatra-card'}.png`;
+      link.click();
+    });
+  </script>
+</body>
+</html>
