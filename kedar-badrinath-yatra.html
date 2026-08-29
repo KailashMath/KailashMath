@@ -223,6 +223,28 @@
       font-weight: 700;
     }
 
+    .sync-status {
+      margin-top: 12px;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: .92rem;
+      border: 1px solid #e4c987;
+      background: #fff8e5;
+      color: #6d500f;
+    }
+
+    .sync-status.ok {
+      border-color: #8ac9a0;
+      background: #e8f9ee;
+      color: #0d6a3f;
+    }
+
+    .sync-status.warn {
+      border-color: #e4c987;
+      background: #fff8e5;
+      color: #6d500f;
+    }
+
     .ticket-wrap {
       margin-top: 14px;
       border: 1px solid #e3c17d;
@@ -351,8 +373,11 @@
         <p><strong>Paytm भुगतान चरण</strong></p>
         <p class="note">यह डेमो प्लेसहोल्डर है। वास्तविक इंटीग्रेशन में Paytm मर्चेंट क्रेडेंशियल, ऑर्डर क्रिएशन, checksum और सर्वर-साइड सत्यापन जोड़ा जाएगा।</p>
         <!-- TODO: Paytm SDK, backend create-order API, callback और verification webhook यहां जोड़ें। -->
+        <!-- TODO: Google Apps Script endpoint में JSON payload append कर के Google Sheet में row insert करें। -->
         <button id="paytm-pay-btn" class="btn secondary" type="button">Paytm से भुगतान करें (डेमो सफलता)</button>
       </div>
+
+      <div id="sheet-status" class="sync-status hidden"></div>
 
       <div id="confirmation" class="hidden">
         <div class="success">पंजीकरण सफल! आपका भुगतान प्राप्त हो गया है। यात्रा हेतु आपका पंजीकरण पुष्टि हो चुका है।</div>
@@ -379,6 +404,11 @@
     const cardName = document.getElementById('card-name');
     const cardId = document.getElementById('card-id');
     const downloadCardButton = document.getElementById('download-card');
+    const sheetStatus = document.getElementById('sheet-status');
+
+    // TODO: इस URL को अपने Google Apps Script Web App URL से बदलें।
+    // उदाहरण: https://script.google.com/macros/s/AKfyc.../exec
+    const GOOGLE_SHEET_WEBHOOK_URL = 'REPLACE_WITH_GOOGLE_APPS_SCRIPT_WEB_APP_URL';
 
     let formData = null;
 
@@ -386,6 +416,29 @@
       const t = Date.now().toString().slice(-6);
       const r = Math.random().toString(36).slice(2, 6).toUpperCase();
       return `KBY-${t}-${r}`;
+    }
+
+
+    async function saveRegistrationToGoogleSheet(payload) {
+      if (!GOOGLE_SHEET_WEBHOOK_URL || GOOGLE_SHEET_WEBHOOK_URL.includes('REPLACE_WITH_GOOGLE_APPS_SCRIPT_WEB_APP_URL')) {
+        return { ok: false, reason: 'not_configured' };
+      }
+
+      try {
+        const response = await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+
+        if (response.ok || response.type === 'opaque') {
+          return { ok: true };
+        }
+
+        return { ok: false, reason: 'http_error' };
+      } catch (error) {
+        return { ok: false, reason: 'network_error' };
+      }
     }
 
     form.addEventListener('submit', function (e) {
@@ -424,6 +477,36 @@
       const regId = generateRegistrationId();
       cardName.textContent = formData.fullName;
       cardId.textContent = regId;
+
+      const payload = {
+        timestamp: new Date().toISOString(),
+        eventName: 'केदार बद्रीनाथ यात्रा',
+        eventDates: '23 अक्टूबर से 29 अक्टूबर',
+        registrationId: regId,
+        paymentGateway: 'Paytm',
+        paymentStatus: 'SUCCESS_DEMO',
+        fullName: formData.fullName,
+        phone: formData.phone,
+        email: formData.email,
+        city: formData.city,
+        travelers: formData.travelers,
+        notes: formData.notes,
+        additionalInfo: formData.additionalInfo
+      };
+
+      const sheetSync = await saveRegistrationToGoogleSheet(payload);
+      sheetStatus.classList.remove('hidden', 'ok', 'warn');
+
+      if (sheetSync.ok) {
+        sheetStatus.classList.add('ok');
+        sheetStatus.textContent = '✅ पंजीकरण विवरण Google Sheet में सफलतापूर्वक सेव हो गया।';
+      } else if (sheetSync.reason === 'not_configured') {
+        sheetStatus.classList.add('warn');
+        sheetStatus.textContent = '⚠️ Google Sheet URL अभी configured नहीं है। डेटा केवल इस सत्र तक सीमित रहेगा।';
+      } else {
+        sheetStatus.classList.add('warn');
+        sheetStatus.textContent = '⚠️ Google Sheet sync नहीं हो पाया। कृपया Apps Script URL/CORS/Deployment जांचें।';
+      }
 
       confirmation.classList.remove('hidden');
       confirmation.scrollIntoView({ behavior: 'smooth', block: 'start' });
