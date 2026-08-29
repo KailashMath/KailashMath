@@ -129,6 +129,26 @@
       max-height: 580px;
     }
 
+    .banner-gallery {
+      margin: 0 0 16px;
+      padding: 18px;
+    }
+
+    .banner-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+    }
+
+    .banner-gallery-grid img {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid #e3c17d;
+      background: #fff;
+      aspect-ratio: 2 / 3;
+      object-fit: cover;
+    }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -288,6 +308,16 @@
       </div>
     </section>
 
+    <section class="banner-gallery card" aria-label="यात्रा बैनर गैलरी">
+      <h2>यात्रा बैनर (रेफरेंस)</h2>
+      <div class="banner-gallery-grid">
+        <img src="https://github.com/user-attachments/assets/58624703-1cea-497d-a80d-3809b3df9ea0" alt="यात्रा बैनर 1" />
+        <img src="https://github.com/user-attachments/assets/4df928de-51b3-4cb2-a80f-6946b5bf5198" alt="यात्रा बैनर 2" />
+        <img src="https://github.com/user-attachments/assets/bd5a96bd-4089-4c5b-893a-08ddb813c392" alt="यात्रा बैनर 3" />
+      </div>
+      <p class="note">इन बैनर इमेज URLs को आपने साझा किया है; आवश्यकता अनुसार इनमें से किसी को मुख्य पोस्टर के रूप में रख सकते हैं।</p>
+    </section>
+
     <section class="grid">
       <article class="section card">
         <h2>कार्यक्रम विवरण</h2>
@@ -408,7 +438,7 @@
 
     // TODO: इस URL को अपने Google Apps Script Web App URL से बदलें।
     // उदाहरण: https://script.google.com/macros/s/AKfyc.../exec
-    const GOOGLE_SHEET_WEBHOOK_URL = 'REPLACE_WITH_GOOGLE_APPS_SCRIPT_WEB_APP_URL';
+    const GOOGLE_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzEzhMtJ45dleh7lQdY8C4USPblMrHYWpjoA-Vtlfk1AKlxtqw6Q8BON6Gch5Bsj-sV2A/exec';
 
     let formData = null;
 
